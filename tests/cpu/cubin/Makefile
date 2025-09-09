@@ -1,7 +1,7 @@
 #License...
 
 CC = nvcc
-ARCH = sm_75
+ARCH = sm_80
 CFLAGS = -arch=$(ARCH) -cudart shared
 LD = nvcc
 LDFLAGS = -arch=$(ARCH) -cudart shared -lcuda

@@ -3,14 +3,15 @@ LD = gcc
 CFLAGS = -Wall -std=gnu99 -g -ggdb
 SAMPLES = samples-bin/matrixMul.compressed.sample \
 		  samples-bin/matrixMul.uncompressed.sample \
-		  samples-bin/nbody.uncompressed.sample \
-		  samples-bin/nbody.compressed.sample \
-		  samples-bin/bandwidthTest.sample \
-		  samples-bin/mnistCUDNN.sample
+		  samples-bin/bandwidthTest.sample 
 
-CUDA_PATH = /usr/local/cuda
-SMS = 75 60
-CUDA_SAMPLES_RELEASE ?= 12.1
+# 		  samples-bin/mnistCUDNN.sample
+# samples-bin/nbody.uncompressed.sample \
+# 		  samples-bin/nbody.compressed.sample \
+
+CUDA_PATH = /usr/local/cuda-12.4
+SMS = 80
+CUDA_SAMPLES_RELEASE ?= 12.4
 CUDA_SAMPLES_URL = https://github.com/NVIDIA/cuda-samples/archive/refs/tags/v${CUDA_SAMPLES_RELEASE}.tar.gz
 CUDNN_SAMPLES_URL = https://developer.download.nvidia.com/compute/cuda/repos/rhel8/x86_64/libcudnn8-samples-8.9.2.26-1.cuda12.1.x86_64.rpm
 
