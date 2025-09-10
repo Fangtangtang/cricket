@@ -94,6 +94,10 @@ int server_runtime_init(int restore)
 
 int server_runtime_init_cuda(void)
 {
+    int count;
+    cudaGetDeviceCount(&count);
+    printf("GPU count = %d\n", count);
+
     int ret = 0;
     // Make sure runtime API is initialized
     // If we don't do this and use the driver API, it might be unintialized

@@ -9,7 +9,7 @@ SAMPLES = samples-bin/matrixMul.compressed.sample \
 # samples-bin/nbody.uncompressed.sample \
 # 		  samples-bin/nbody.compressed.sample \
 
-CUDA_PATH = /usr/local/cuda-12.4
+CUDA_PATH = /usr/local/cuda
 SMS = 80
 CUDA_SAMPLES_RELEASE ?= 12.4
 CUDA_SAMPLES_URL = https://github.com/NVIDIA/cuda-samples/archive/refs/tags/v${CUDA_SAMPLES_RELEASE}.tar.gz

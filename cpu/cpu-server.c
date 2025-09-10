@@ -297,7 +297,7 @@ void cricket_main(size_t prog_num, size_t vers_num)
     }
 
     if (server_driver_init(restore) != 0) {
-        LOGE(LOG_ERROR, "initializing server_runtime failed.");
+        LOGE(LOG_ERROR, "initializing server_driver failed.");
         goto cleanup2;
     }
 
