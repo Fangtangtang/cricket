@@ -79,6 +79,9 @@ Run the application
 REMOTE_GPU_ADDRESS=remoteSystem.my-domain.com LD_PRELOAD=/nfs_share/cricket/bin/cricket-client.so /nfs_share/cuda/samples/5_Simulations/nbody/nbody -benchmark
 ```
 
+### Additional Notes
+- somehow I can only run on top of mps. (build the program in base and run server on top of mps)
+
 
 # Contributing
 

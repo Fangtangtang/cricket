@@ -7,9 +7,13 @@
 
 int main(int argc, char** argv)
 {
-    int count;
+    int count = -1;
     cudaGetDeviceCount(&count);
-    printf("count = %d\n", count);
+    // if (err != cudaSuccess) {
+    //     printf("cudaGetDeviceCount failed: %s\n", cudaGetErrorString(err));
+    //     return 1;
+    // }
+    printf("Device count = %d\n", count);
     
     if (argc == 1) {
         cricket_main(RPC_CD_PROG, RPC_CD_VERS);
