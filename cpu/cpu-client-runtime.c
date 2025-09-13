@@ -1048,6 +1048,7 @@ DEF_FN(cudaError_t, cudaLaunchHostFunc, cudaStream_t, stream, cudaHostFn_t, fn,
 cudaError_t cudaLaunchKernel(const void *func, dim3 gridDim, dim3 blockDim,
                              void **args, size_t sharedMem, cudaStream_t stream)
 {
+    printf("cudaLaunchKernel\n");
 #ifdef WITH_API_CNT
     api_call_cnt++;
 #endif // WITH_API_CNT
@@ -1056,6 +1057,7 @@ cudaError_t cudaLaunchKernel(const void *func, dim3 gridDim, dim3 blockDim,
     size_t i;
     char *buf;
     int found_kernel = 0;
+    // [NOTE] get kernel info from `kernel_infos`
     kernel_info_t *info;
     // printf("cudaLaunchKernel(func=%p, gridDim=[%d,%d,%d],
     // blockDim=[%d,%d,%d], args=%p->%p,%p, sharedMem=%d, stream=%p)\n", func,
@@ -1466,6 +1468,7 @@ DEF_FN(cudaError_t, cudaHostUnregister, void *, ptr)
 
 cudaError_t cudaMalloc(void **devPtr, size_t size)
 {
+    printf("Hit cudaMalloc, size is %d\n", size);
 #ifdef WITH_API_CNT
     api_call_cnt++;
 #endif // WITH_API_CNT
@@ -1485,6 +1488,7 @@ cudaError_t cudaMalloc(void **devPtr, size_t size)
 cudaError_t cudaMalloc3D(struct cudaPitchedPtr *pitchedDevPtr,
                          struct cudaExtent extent)
 {
+    printf("Hit cudaMalloc3D\n");
 #ifdef WITH_API_CNT
     api_call_cnt++;
 #endif // WITH_API_CNT
@@ -1508,6 +1512,7 @@ cudaError_t cudaMalloc3DArray(cudaArray_t *array,
                               const struct cudaChannelFormatDesc *desc,
                               struct cudaExtent extent, unsigned int flags)
 {
+    printf("Hit cudaMalloc3DArray\n");
 #ifdef WITH_API_CNT
     api_call_cnt++;
 #endif // WITH_API_CNT
@@ -1531,6 +1536,7 @@ cudaError_t cudaMallocArray(cudaArray_t *array,
                             const struct cudaChannelFormatDesc *desc,
                             size_t width, size_t height, unsigned int flags)
 {
+    printf("Hit cudaMallocArray\n");
 #ifdef WITH_API_CNT
     api_call_cnt++;
 #endif // WITH_API_CNT
@@ -1552,6 +1558,7 @@ cudaError_t cudaMallocArray(cudaArray_t *array,
 
 cudaError_t cudaMallocHost(void **ptr, size_t size)
 {
+    printf("Hit cudaMallocHost\n");
     // TODO: Fall back to malloc only if shared memory is not enabled
     *ptr = aligned_alloc(32, size);
     return cudaSuccess;

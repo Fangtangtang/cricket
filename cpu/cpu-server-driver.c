@@ -583,6 +583,7 @@ bool_t rpc_culaunchkernel_1_svc(uint64_t f, unsigned int gridDimX,
                                 mem_data args, int *result,
                                 struct svc_req *rqstp)
 {
+    printf("Hit server driver rpc_culaunchkernel_1_svc\n");
     void **cuda_args;
     uint16_t *arg_offsets;
     size_t param_num;
@@ -623,6 +624,7 @@ bool_t rpc_culaunchkernel_1_svc(uint64_t f, unsigned int gridDimX,
          (void *)hStream);
 
     GSCHED_RETAIN;
+    // launch to device  
     *result =
         cuLaunchKernel((CUfunction)resource_mg_get(&rm_functions, (void *)f),
                        gridDimX, gridDimY, gridDimZ, blockDimX, blockDimY,

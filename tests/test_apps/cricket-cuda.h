@@ -15,6 +15,7 @@ inline void CRICKET_CR_ENABLE(const int N)
     asm volatile ("L1:");
 }*/
 
+// [NOTE]: breakpoint
 __device__
 inline void CRICKET_CR_ENABLE(const int N) 
 {

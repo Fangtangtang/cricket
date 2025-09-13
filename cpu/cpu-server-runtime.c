@@ -127,6 +127,7 @@ int server_runtime_deinit(void)
 int server_runtime_checkpoint(const char *path, int dump_memory,
                               unsigned long prog, unsigned long vers)
 {
+    printf("Hit server_runtime_checkpoint\n");
     if (cr_dump_rpc_id(path, prog, vers) != 0) {
         LOGE(LOG_ERROR, "error dumping api_records");
         return 1;
@@ -150,6 +151,7 @@ int server_runtime_checkpoint(const char *path, int dump_memory,
 
 int server_runtime_restore(const char *path)
 {
+    printf("Hit server_runtime_restore\n");
     struct timeval start, end;
     double time = 0;
     gettimeofday(&start, NULL);
@@ -1062,6 +1064,7 @@ bool_t cuda_launch_kernel_1_svc(ptr func, rpc_dim3 gridDim, rpc_dim3 blockDim,
                                 mem_data args, size_t sharedMem, ptr stream,
                                 int *result, struct svc_req *rqstp)
 {
+    printf("Hit server runtime cuda_launch_kernel_1_svc\n");
     RECORD_API(cuda_launch_kernel_1_argument);
     RECORD_ARG(1, func);
     RECORD_ARG(2, gridDim);
@@ -1092,6 +1095,7 @@ bool_t cuda_launch_kernel_1_svc(ptr func, rpc_dim3 gridDim, rpc_dim3 blockDim,
          cuda_gridDim.y, cuda_gridDim.z, cuda_blockDim.x, cuda_blockDim.y,
          cuda_blockDim.z, cuda_args, sharedMem, (void *)stream);
 
+    // launch to device  
     *result = cuLaunchKernel(
         (CUfunction)resource_mg_get(&rm_functions, (void *)func), gridDim.x,
         gridDim.y, gridDim.z, blockDim.x, blockDim.y, blockDim.z, sharedMem,
